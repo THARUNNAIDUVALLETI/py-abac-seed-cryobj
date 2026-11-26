@@ -1,0 +1,37 @@
+{
+  "uid": "policy-1-ip-range",
+  "description": "Allow Raft/cert traffic only from the cluster zone to the cluster or services zone",
+  "effect": "allow",
+  "rules": {
+    "subject": {
+      "$.zone": {
+        "condition": "IsIn",
+        "values": [
+          "cluster"
+        ]
+      }
+    },
+    "resource": {
+      "$.zone": {
+        "condition": "IsIn",
+        "values": [
+          "cluster",
+          "services"
+        ]
+      }
+    },
+    "action": {
+      "$.type": {
+        "condition": "IsIn",
+        "values": [
+          "raft_message",
+          "request_vote",
+          "append_entries",
+          "cert_request"
+        ]
+      }
+    }
+  },
+  "targets": {},
+  "priority": 1
+}

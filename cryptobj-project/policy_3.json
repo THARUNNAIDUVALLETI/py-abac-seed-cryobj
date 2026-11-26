@@ -1,0 +1,15 @@
+{
+  "uid": "policy-3-malicious-node",
+  "description": "Deny any sender with a strike score of 3 or more",
+  "effect": "deny",
+  "rules": {
+    "context": {
+      "$.strikes": {
+        "condition": "Gte",
+        "value": 3
+      }
+    }
+  },
+  "targets": {},
+  "priority": 10
+}

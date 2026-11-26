@@ -1,4 +1,4 @@
-"""Writes abac_policies.json: exactly three ABAC policies.
+"""Writes three ABAC policy files, one policy per file: policy_1.json, policy_2.json, policy_3.json.
   1. ip-range         allow only cluster->cluster/services traffic (everything else: default deny)
   2. time-window      untrusted nodes are denied outside 08:00-17:00
   3. malicious-node   deny any sender whose strike score is >= 3
@@ -23,5 +23,8 @@ policies = [
     P("policy-3-malicious-node", "Deny any sender with a strike score of 3 or more", "deny", 10,
       context={"$.strikes": {"condition": "Gte", "value": 3}}),
 ]
-json.dump(policies, open("abac_policies.json", "w"), indent=2)
-print(len(policies), "policies written")
+for i, pol in enumerate(policies, start=1):
+    with open(f"policy_{i}.json", "w") as f:
+        json.dump(pol, f, indent=2)
+    print(f"policy_{i}.json  ({pol['uid']})")
+print(len(policies), "policy files written")

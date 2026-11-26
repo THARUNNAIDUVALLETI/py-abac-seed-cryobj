@@ -1,0 +1,30 @@
+{
+  "uid": "policy-2-time-window",
+  "description": "Untrusted nodes may talk only between 08:00 and 17:00",
+  "effect": "deny",
+  "rules": {
+    "subject": {
+      "$.trust": {
+        "condition": "Equals",
+        "value": "untrusted"
+      }
+    },
+    "context": {
+      "$.hour": {
+        "condition": "AnyOf",
+        "values": [
+          {
+            "condition": "Lt",
+            "value": 8
+          },
+          {
+            "condition": "Gte",
+            "value": 17
+          }
+        ]
+      }
+    }
+  },
+  "targets": {},
+  "priority": 10
+}

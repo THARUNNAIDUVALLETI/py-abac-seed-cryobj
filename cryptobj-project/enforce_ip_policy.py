@@ -5,7 +5,8 @@ from py_abac import PDP, Policy, AccessRequest
 from py_abac.storage.memory import MemoryStorage
 import zt_common as zt
 
-POLICY_FILE = os.environ.get("ABAC_FILE", "/app/abac_policies.json")
+POLICY_DIR = os.environ.get("ABAC_DIR", "/app")
+POLICY_FILES = ("policy_1.json", "policy_2.json", "policy_3.json")   # one policy per file
 LOG_FILE = "/app/nohup.out"
 HOUR_OVERRIDE = "/app/hour_override"
 COMPROMISED = "/app/compromised"       # marker: this node has turned malicious and stops policing itself
@@ -32,12 +33,18 @@ def current_hour():
     except (OSError, ValueError):
         return datetime.datetime.now().hour
 
-def load_pdp(path=POLICY_FILE):
-    if not os.path.exists(path):
-        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "abac_policies.json")
+def load_pdp(directory=None):
+    """Load the three policy files (one policy each) into py-abac's in-memory storage."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    for d in ([directory] if directory else [POLICY_DIR, here]):
+        paths = [os.path.join(d, f) for f in POLICY_FILES]
+        if all(os.path.exists(p) for p in paths):
+            break
+    else:
+        raise FileNotFoundError("missing policy files: " + ", ".join(POLICY_FILES))
     storage = MemoryStorage()
-    for p in json.load(open(path)):
-        storage.add(Policy.from_json(p))
+    for p in paths:
+        storage.add(Policy.from_json(json.load(open(p))))
     return PDP(storage)
 
 def zone_of(ip):

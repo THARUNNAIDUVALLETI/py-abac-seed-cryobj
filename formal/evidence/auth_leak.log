@@ -1,0 +1,108 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 116 and seed 3573569563884720049 with 5 workers on 5 cores with 1262MB heap and 64MB offheap memory [pid: 37320] (Linux 7.2.15+kali-amd64 amd64, Debian 25.0.5 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/kali/formal/raft_zt_auth.tla
+Parsing file /home/kali/formal/raft.tla
+Parsing file /tmp/tlc-15912764899245734197/_TLCTrace.tla (jar:file:/home/kali/formal/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-15912764899245734197/Naturals.tla (jar:file:/home/kali/formal/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-15912764899245734197/FiniteSets.tla (jar:file:/home/kali/formal/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-15912764899245734197/Sequences.tla (jar:file:/home/kali/formal/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-15912764899245734197/TLC.tla (jar:file:/home/kali/formal/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-15912764899245734197/TLCExt.tla (jar:file:/home/kali/formal/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-15912764899245734197/Integers.tla (jar:file:/home/kali/formal/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module raft
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module raft_zt_auth
+Linting of module raft
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module raft_zt_auth
+Starting... (2026-12-08 18:31:59)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-08 18:31:59.
+Error: Invariant HonestNeverBlocked is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ elections = {}
+/\ strikes = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ blocked = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ messages = <<>>
+/\ matchIndex = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ log = (s1 :> <<>> @@ s2 :> <<>> @@ s3 :> <<>>)
+/\ state = (s1 :> Follower @@ s2 :> Follower @@ s3 :> Follower)
+/\ allLogs = {}
+/\ commitIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ notices = {}
+/\ currentTerm = (s1 :> 1 @@ s2 :> 1 @@ s3 :> 1)
+/\ votesResponded = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ nextIndex = ( s1 :> (s1 :> 1 @@ s2 :> 1 @@ s3 :> 1) @@
+  s2 :> (s1 :> 1 @@ s2 :> 1 @@ s3 :> 1) @@
+  s3 :> (s1 :> 1 @@ s2 :> 1 @@ s3 :> 1) )
+/\ votesGranted = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ voterLog = (s1 :> <<>> @@ s2 :> <<>> @@ s3 :> <<>>)
+/\ votedFor = (s1 :> Nil @@ s2 :> Nil @@ s3 :> Nil)
+/\ badMsgs = {}
+
+State 2: <ForgeNotice(s3,s1) line 112, col 5 to line 116, col 52 of module raft_zt_auth>
+/\ elections = {}
+/\ strikes = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ blocked = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ messages = <<>>
+/\ matchIndex = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ log = (s1 :> <<>> @@ s2 :> <<>> @@ s3 :> <<>>)
+/\ state = (s1 :> Follower @@ s2 :> Follower @@ s3 :> Follower)
+/\ allLogs = {}
+/\ commitIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ notices = {[nsrc |-> s3, ntarget |-> s1, sig |-> TRUE]}
+/\ currentTerm = (s1 :> 1 @@ s2 :> 1 @@ s3 :> 1)
+/\ votesResponded = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ nextIndex = ( s1 :> (s1 :> 1 @@ s2 :> 1 @@ s3 :> 1) @@
+  s2 :> (s1 :> 1 @@ s2 :> 1 @@ s3 :> 1) @@
+  s3 :> (s1 :> 1 @@ s2 :> 1 @@ s3 :> 1) )
+/\ votesGranted = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ voterLog = (s1 :> <<>> @@ s2 :> <<>> @@ s3 :> <<>>)
+/\ votedFor = (s1 :> Nil @@ s2 :> Nil @@ s3 :> Nil)
+/\ badMsgs = {}
+
+State 3: <ZTNext line 124, col 8 to line 124, col 59 of module raft_zt_auth>
+/\ elections = {}
+/\ strikes = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ blocked = (s1 :> {s1} @@ s2 :> {} @@ s3 :> {})
+/\ messages = <<>>
+/\ matchIndex = ( s1 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s2 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) @@
+  s3 :> (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0) )
+/\ log = (s1 :> <<>> @@ s2 :> <<>> @@ s3 :> <<>>)
+/\ state = (s1 :> Follower @@ s2 :> Follower @@ s3 :> Follower)
+/\ allLogs = {}
+/\ commitIndex = (s1 :> 0 @@ s2 :> 0 @@ s3 :> 0)
+/\ notices = {[nsrc |-> s3, ntarget |-> s1, sig |-> TRUE]}
+/\ currentTerm = (s1 :> 1 @@ s2 :> 1 @@ s3 :> 1)
+/\ votesResponded = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ nextIndex = ( s1 :> (s1 :> 1 @@ s2 :> 1 @@ s3 :> 1) @@
+  s2 :> (s1 :> 1 @@ s2 :> 1 @@ s3 :> 1) @@
+  s3 :> (s1 :> 1 @@ s2 :> 1 @@ s3 :> 1) )
+/\ votesGranted = (s1 :> {} @@ s2 :> {} @@ s3 :> {})
+/\ voterLog = (s1 :> <<>> @@ s2 :> <<>> @@ s3 :> <<>>)
+/\ votedFor = (s1 :> Nil @@ s2 :> Nil @@ s3 :> Nil)
+/\ badMsgs = {}
+
+403 states generated, 177 distinct states found, 147 states left on queue.
+The depth of the complete state graph search is 5.
+Finished in 01s at (2026-12-08 18:31:59)
+Trace exploration spec path: ./raft_zt_auth_TTrace_1796754718.tla
